@@ -1,0 +1,8 @@
+{
+  "appId": "com.murino.sim",
+  "appName": "Мурино Сим",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

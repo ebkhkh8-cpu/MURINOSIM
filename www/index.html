@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Мурино Сим</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#e8e8e0;
+    font-family:system-ui,-apple-system,Roboto,sans-serif;touch-action:none;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+  #hud{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));
+    width:46%;font-size:11px;line-height:1.25;text-shadow:0 1px 2px #000;pointer-events:none;opacity:.85}
+  #hud b{font-size:12px;letter-spacing:.08em}
+  #floor{font-family:ui-monospace,Menlo,monospace;word-break:break-all;opacity:.9}
+  #goal{margin-top:4px;color:#b9d6a0}
+
+  #phone{position:fixed;left:50%;bottom:14%;transform:translate(-50%,40px);width:min(80%,420px);
+    background:#16191c;border:1px solid #3a4248;border-radius:14px;padding:10px 14px;
+    box-shadow:0 6px 24px #000a;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
+  #phone.show{opacity:1;transform:translate(-50%,0)}
+  #phone .from{font-size:11px;color:#8fb2ff;margin-bottom:3px}
+  #phone .txt{font-size:16px;line-height:1.3}
+
+  #start{position:fixed;inset:0;background:radial-gradient(ellipse at center,#1d2420 0%,#050605 80%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:10}
+  #start h1{margin:0 0 6px;font-size:34px;letter-spacing:.12em;font-weight:700}
+  #start p{margin:4px 18px;max-width:520px;opacity:.75;font-size:14px}
+  #start button{margin-top:22px;padding:14px 34px;font-size:18px;border-radius:12px;border:1px solid #6d7d70;
+    background:#26302a;color:#eef;cursor:pointer}
+  #start .small{font-size:12px;opacity:.5;margin-top:16px}
+
+  .joy{position:fixed;display:none;z-index:5;pointer-events:none}
+  #joyBase{width:120px;height:120px;border-radius:50%;border:2px solid #fff4;background:#ffffff10}
+  #joyStick{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#ffffff40}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <b>ЭТАЖ</b>
+  <div id="floor"></div>
+  <div id="goal">Спуститься вниз</div>
+</div>
+
+<div id="phone"><div class="from">Неизвестный номер</div><div class="txt" id="phoneTxt"></div></div>
+
+<div class="joy" id="joy"><div id="joyBase"><div id="joyStick"></div></div></div>
+
+<div id="start">
+  <h1>МУРИНО СИМ</h1>
+  <p>Ты дома, в хрущёвке. Поздно ночью приходит сообщение. Нужно спуститься вниз.</p>
+  <p id="how">WASD — ходить, мышь — смотреть, Shift — быстрее.</p>
+  <button id="startBtn">Начать</button>
+  <div class="small">Лучше с наушниками</div>
+</div>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>
